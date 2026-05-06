@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom Amsterdam — Find Your Perfect Beauty Salon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --pink:        #FF6B9D;
+      --pink-dark:   #E8527E;
+      --pink-light:  #FFB3D1;
+      --pink-pale:   #FFD6E7;
+      --blush:       #FFF5F8;
+      --blush-2:     #FDE8F0;
+      --gold:        #C9A96E;
+      --gold-light:  #E8D5B0;
+      --plum:        #2D1B2E;
+      --plum-light:  #4A2E4C;
+      --text:        #3D1A3F;
+      --text-light:  #7A5980;
+      --white:       #FFFFFF;
+      --shadow-sm:   0 2px 12px rgba(255,107,157,0.12);
+      --shadow-md:   0 8px 32px rgba(255,107,157,0.18);
+      --shadow-lg:   0 20px 60px rgba(45,27,46,0.15);
+      --radius:      18px;
+      --radius-sm:   10px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--blush);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--blush-2); }
+    ::-webkit-scrollbar-thumb { background: var(--pink-light); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,245,248,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--pink-pale);
+      padding: 0 clamp(1.2rem, 4vw, 3rem);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(255,107,157,0.4);
+    }
+
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--plum);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo-text span { color: var(--pink); }
+
+    .lang-switcher {
+      display: flex;
+      gap: 4px;
+      background: var(--blush-2);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--pink-pale);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--pink);
+      color: white;
+      box-shadow: 0 2px 8px rgba(255,107,157,0.35);
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.2rem, 4vw, 3rem) clamp(4rem, 10vw, 7rem);
+      overflow: hidden;
+      background: linear-gradient(160deg, #FFF0F6 0%, #FFF5F8 40%, #FDE8F4 70%, #FCE4F0 100%);
+    }
+
+    /* Decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255,179,209,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: blobFloat 8s ease-in-out infinite;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: blobFloat 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes blobFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 15px) scale(0.97); }
+    }
+
+    /* Bubbles */
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), rgba(255,179,209,0.3));
+      border: 1px solid rgba(255,107,157,0.2);
+      pointer-events: none;
+      animation: bubbleRise linear infinite;
+    }
+
+    @keyframes bubbleRise {
+      0%   { transform: translateY(0) scale(1);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    /* Sparkles */
+    .sparkle {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleAnim 2.5s ease-in-out infinite;
+    }
+
+    .sparkle::before, .sparkle::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: inherit;
+      opacity: 0.6;
+    }
+
+    .sparkle::after {
+      transform: rotate(45deg) scale(0.6);
+      top: -4px;
+      left: -4px;
+      color: var(--pink);
+    }
+
+    @keyframes sparkleAnim {
+      0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      border: 1px solid var(--pink-pale);
+      border-radius: var(--radius-pill);
+      padding: 7px 18px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--pink-dark);
+      text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      position: relative;
+      z-index: 2;
+      box-shadow: var(--shadow-sm);
+      animation: fadeSlideUp 0.7s ease both;
+    }
+
+    .hero-eyebrow i { color: var(--gold); }
+
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--plum);
+      max-width: 780px;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 1.2rem;
+      animation: fadeSlideUp 0.8s 0.1s ease both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--pink);
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.18rem);
+      color: var(--text-light);
+      max-width: 560px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+      margin-bottom: 2.8rem;
+      font-weight: 400;
+      animation: fadeSlideUp 0.8s 0.2s ease both;
+    }
+
+    .hero-search {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      z-index: 2;
+      animation: fadeSlideUp 0.8s 0.3s ease both;
+    }
+
+    .hero-search i {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--pink-light);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .hero-search input {
+      width: 100%;
+      padding: 18px 20px 18px 50px;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      background: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text);
+      box-shadow: var(--shadow-md);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .hero-search input:focus {
+      border-color: var(--pink);
+      box-shadow: 0 8px 40px rgba(255,107,157,0.25);
+    }
+
+    .hero-search input::placeholder { color: var(--text-light); opacity: 0.7; }
+
+    .hero-stats {
+      display: flex;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      margin-top: 3rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeSlideUp 0.8s 0.4s ease both;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--pink);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-divider {
+      width: 1px;
+      height: 40px;
+      background: var(--pink-pale);
+      align-self: center;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── WAVE DIVIDER ─── */
+    .wave-divider {
+      position: relative;
+      margin-top: -2px;
+      line-height: 0;
+    }
+
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ─── SECTION ─── */
+    .section {
+      padding: clamp(2.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 4rem);
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* ─── CATEGORIES ─── */
+    .categories-wrapper {
+      background: white;
+      border-bottom: 1px solid var(--pink-pale);
+      position: sticky;
+      top: 68px;
+      z-index: 90;
+    }
+
+    .categories-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 1.1rem clamp(1.2rem, 5vw, 4rem);
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .categories-inner::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex-shrink: 0;
+      border: none;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      background: var(--blush-2);
+      color: var(--text-light);
+      border: 1.5px solid transparent;
+    }
+
+    .cat-pill i { margin-right: 6px; font-size: 0.8rem; }
+
+    .cat-pill:hover {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+      border-color: var(--pink-light);
+      transform: translateY(-1px);
+    }
+
+    .cat-pill.active {
+      background: var(--pink);
+      color: white;
+      border-color: var(--pink);
+      box-shadow: 0 4px 16px rgba(255,107,157,0.35);
+      transform: translateY(-1px);
+    }
+
+    /* ─── SECTION HEADER ─── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--plum);
+    }
+
+    .section-title span { color: var(--pink); }
+
+    .results-count {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* ─── SALON GRID ─── */
+    .salon-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(1rem, 2.5vw, 1.6rem);
+    }
+
+    /* ─── SALON CARD ─── */
+    .salon-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255,107,157,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .salon-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .salon-card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .card-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(45,27,46,0.4) 100%);
+    }
+
+    .cat-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .badge-full    { background: rgba(255,107,157,0.9);  color: white; }
+    .badge-spa     { background: rgba(110,190,180,0.9);  color: white; }
+    .badge-skin    { background: rgba(240,160,100,0.9);  color: white; }
+    .badge-nails   { background: rgba(160,100,200,0.9);  color: white; }
+    .badge-hair    { background: rgba(200,160,80,0.9);   color: white; }
+    .badge-brows   { background: rgba(180,120,160,0.9);  color: white; }
+
+    .card-rating-badge {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: white;
+      border-radius: var(--radius-pill);
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--plum);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .card-rating-badge i { color: #FFB800; font-size: 0.72rem; }
+
+    .card-body {
+      padding: 1.2rem 1.3rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1.3;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-location {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .card-location i { color: var(--pink); font-size: 0.72rem; }
+
+    .card-reviews {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      margin-bottom: 0.85rem;
+    }
+
+    .card-reviews .stars { color: #FFB800; margin-right: 4px; }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-book {
+      flex: 1;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: white;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(255,107,157,0.3);
+    }
+
+    .btn-book:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255,107,157,0.45);
+      background: linear-gradient(135deg, var(--pink-dark), #C43D6B);
+    }
+
+    .btn-map {
+      padding: 10px 14px;
+      background: var(--blush-2);
+      color: var(--text-light);
+      border: 1.5px solid var(--pink-pale);
+      border-radius: var(--radius-pill);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-map:hover {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+      border-color: var(--pink-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-map i, .btn-book i { font-size: 0.78rem; }
+
+    /* No results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 2rem;
+      color: var(--text-light);
+    }
+
+    .no-results i {
+      font-size: 3rem;
+      color: var(--pink-pale);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .no-results p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--plum-light);
+      margin-bottom: 0.5rem;
+    }
+
+    /* ─── LEAD CAPTURE ─── */
+    .lead-section {
+      background: linear-gradient(135deg, var(--plum) 0%, var(--plum-light) 100%);
+      padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lead-section::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 350px;
+      height: 350px;
+      background: radial-gradient(circle, rgba(255,107,157,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .lead-section::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .lead-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,107,157,0.2);
+      border: 1px solid rgba(255,107,157,0.35);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--pink-light);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: white;
+      max-width: 600px;
+      margin: 0 auto 1rem;
+      line-height: 1.2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-title em { color: var(--pink-light); font-style: italic; }
+
+    .lead-subtitle {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      max-width: 440px;
+      margin: 0 auto 2.2rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-form {
+      display: flex;
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-form input {
+      flex: 1;
+      padding: 15px 22px;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+      backdrop-filter: blur(10px);
+    }
+
+    .lead-form input::placeholder { color: rgba(255,255,255,0.45); }
+
+    .lead-form input:focus {
+      border-color: var(--pink);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .lead-form button {
+      padding: 15px 26px;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: white;
+      border: none;
+      border-radius: var(--radius-pill);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 20px rgba(255,107,157,0.4);
+    }
+
+    .lead-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(255,107,157,0.5);
+    }
+
+    .lead-privacy {
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Success message */
+    .lead-success {
+      display: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 1.5rem 2rem;
+      color: white;
+      max-width: 400px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lead-success i { font-size: 2rem; color: var(--pink-light); margin-bottom: 0.8rem; display: block; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--plum);
+      color: rgba(255,255,255,0.55);
+      text-align: center;
+      padding: 2rem clamp(1.2rem, 4vw, 3rem);
+      font-size: 0.82rem;
+      line-height: 1.8;
+    }
+
+    footer a { color: var(--pink-light); text-decoration: none; }
+    footer a:hover { color: var(--pink); }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .footer-logo span { color: var(--pink); }
+
+    .footer-hearts {
+      color: var(--pink);
+      margin: 0.5rem 0;
+      font-size: 1rem;
+      letter-spacing: 4px;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .salon-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .salon-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1rem; }
+      .hero-stat-num { font-size: 1.4rem; }
+      .lead-form { flex-direction: column; }
+      .lead-form button { border-radius: var(--radius-pill); }
+      nav { padding: 0 1rem; }
+      .nav-logo-text { font-size: 1.1rem; }
+    }
+
+    @media (max-width: 400px) {
+      .card-actions { flex-direction: column; }
+      .btn-map { justify-content: center; }
+    }
+
+    /* ─── IMG FALLBACK ─── */
+    .card-img-wrap img[data-error] {
+      display: none;
+    }
+
+    .img-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .card-img-wrap img[data-error] + .img-fallback { display: flex; }
+
+    /* cat-specific fallback gradients */
+    .cat-full    .img-fallback { background: linear-gradient(135deg, #FFB3D1, #FF6B9D); }
+    .cat-spa     .img-fallback { background: linear-gradient(135deg, #B2DFDB, #80CBC4); }
+    .cat-skin    .img-fallback { background: linear-gradient(135deg, #FFCCBC, #FFAB91); }
+    .cat-nails   .img-fallback { background: linear-gradient(135deg, #E1BEE7, #CE93D8); }
+    .cat-hair    .img-fallback { background: linear-gradient(135deg, #FFF9C4, #FFE082); }
+    .cat-brows   .img-fallback { background: linear-gradient(135deg, #F8BBD0, #F48FB1); }
+
+    /* ─── ANIMATION UTIL ─── */
+    .salon-card {
+      opacity: 0;
+      animation: cardReveal 0.5s ease forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon"><i class="fa-solid fa-spa"></i></div>
+    <span class="nav-logo-text">Bloom <span>Amsterdam</span></span>
+  </a>
+  <div class="lang-switcher" role="group" aria-label="Language selector">
+    <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">EN</button>
+    <button class="lang-btn" data-lang="nl" onclick="switchLang('nl')">NL</button>
+    <button class="lang-btn" data-lang="de" onclick="switchLang('de')">DE</button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <!-- Bubbles injected by JS -->
+  <div class="hero-eyebrow">
+    <i class="fa-solid fa-location-dot"></i>
+    <span data-i18n="hero.eyebrow">Amsterdam's #1 Beauty Directory</span>
+  </div>
+  <h1 class="hero-title" data-i18n="hero.title">
+    Treat Yourself to the <em>Best Beauty</em> Amsterdam Has to Offer
+  </h1>
+  <p class="hero-subtitle" data-i18n="hero.subtitle">
+    Discover Amsterdam's finest salons — from luxurious spas to nail artistry, skin care and beyond. Curated for the discerning traveller.
+  </p>
+  <div class="hero-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" id="searchInput" data-i18n-placeholder="hero.search" placeholder="Search salons, treatments, neighbourhoods…" oninput="filterSalons()">
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">15</span>
+      <span class="hero-stat-label" data-i18n="stats.salons">Top Salons</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">3,167</span>
+      <span class="hero-stat-label" data-i18n="stats.reviews">Verified Reviews</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">6</span>
+      <span class="hero-stat-label" data-i18n="stats.categories">Categories</span>
+    </div>
+  </div>
+</section>
+
+<!-- Wave -->
+<div class="wave-divider" style="background:var(--blush);">
+  <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 48L60 42.7C120 37.3 240 26.7 360 21.3C480 16 600 16 720 21.3C840 26.7 960 37.3 1080 40C1200 42.7 1320 37.3 1380 34.7L1440 32V0H1380C1320 0 1200 0 1080 0C960 0 840 0 720 0C600 0 480 0 360 0C240 0 120 0 60 0H0V48Z" fill="white"/>
+  </svg>
+</div>
+
+<!-- ─── CATEGORIES ─── -->
+<div class="categories-wrapper">
+  <div class="categories-inner" id="categoryPills">
+    <button class="cat-pill active" data-cat="all" onclick="filterByCategory('all', this)">
+      <i class="fa-solid fa-border-all"></i><span data-i18n="cat.all">All Salons</span>
+    </button>
+    <button class="cat-pill" data-cat="full" onclick="filterByCategory('full', this)">
+      <i class="fa-solid fa-star"></i><span data-i18n="cat.full">Full Service</span>
+    </button>
+    <button class="cat-pill" data-cat="spa" onclick="filterByCategory('spa', this)">
+      <i class="fa-solid fa-hot-tub-person"></i><span data-i18n="cat.spa">Spa &amp; Wellness</span>
+    </button>
+    <button class="cat-pill" data-cat="skin" onclick="filterByCategory('skin', this)">
+      <i class="fa-solid fa-face-smile-beam"></i><span data-i18n="cat.skin">Skin &amp; Facials</span>
+    </button>
+    <button class="cat-pill" data-cat="nails" onclick="filterByCategory('nails', this)">
+      <i class="fa-solid fa-hand-sparkles"></i><span data-i18n="cat.nails">Nails</span>
+    </button>
+    <button class="cat-pill" data-cat="hair" onclick="filterByCategory('hair', this)">
+      <i class="fa-solid fa-scissors"></i><span data-i18n="cat.hair">Hair</span>
+    </button>
+    <button class="cat-pill" data-cat="brows" onclick="filterByCategory('brows', this)">
+      <i class="fa-solid fa-eye"></i><span data-i18n="cat.brows">Brows &amp; Lashes</span>
+    </button>
+  </div>
+</div>
+
+<!-- ─── SALON GRID ─── -->
+<div class="section">
+  <div class="section-header">
+    <h2 class="section-title"><span data-i18n="salons.title">Amsterdam's Finest</span> <span style="font-style:italic;color:var(--pink)">Beauty Salons</span></h2>
+    <span class="results-count" id="resultsCount">15 <span data-i18n="salons.found">salons found</span></span>
+  </div>
+  <div class="salon-grid" id="salonGrid">
+    <!-- Cards injected by JS -->
+  </div>
+</div>
+
+<!-- ─── LEAD CAPTURE ─── -->
+<section class="lead-section">
+  <div class="lead-eyebrow"><i class="fa-solid fa-envelope-open-text"></i> <span data-i18n="lead.eyebrow">Exclusive Offers</span></div>
+  <h2 class="lead-title" data-i18n="lead.title">Get <em>Personalised</em> Salon Recommendations</h2>
+  <p class="lead-subtitle" data-i18n="lead.subtitle">Join our community of beauty lovers and receive curated picks, special offers, and insider tips for Amsterdam.</p>
+  <div class="lead-form" id="leadForm">
+    <input type="email" id="leadEmail" data-i18n-placeholder="lead.placeholder" placeholder="Your email address…">
+    <button onclick="submitLead()" data-i18n="lead.btn">Get Recommendations</button>
+  </div>
+  <p class="lead-privacy" data-i18n="lead.privacy">No spam, ever. Unsubscribe in one click.</p>
+  <div class="lead-success" id="leadSuccess">
+    <i class="fa-solid fa-heart"></i>
+    <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:white;margin-bottom:0.4rem;" data-i18n="lead.success.title">You're in!</p>
+    <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;" data-i18n="lead.success.sub">We'll send you the best of Amsterdam's beauty scene.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-logo">Bloom <span>Amsterdam</span></span>
+  <div class="footer-hearts">♡ ♡ ♡</div>
+  <p data-i18n="footer.text">© 2025 Bloom Amsterdam · Curating beauty experiences for the modern traveller</p>
+  <p style="margin-top:0.4rem;font-size:0.75rem;">
+    <span data-i18n="footer.sources">Salon data sourced from</span>
+    <a href="https://www.treatwell.nl" target="_blank">Treatwell</a>,
+    <a href="https://www.fresha.com" target="_blank">Fresha</a> &amp;
+    <a href="https://www.yourlittleblackbook.me" target="_blank">Your Little Black Book</a>
+  </p>
+</footer>
+
+<script>
+// ─── TRANSLATIONS ───────────────────────────────────────────
+const T = {
+  en: {
+    'hero.eyebrow':       "Amsterdam's #1 Beauty Directory",
+    'hero.title':         'Treat Yourself to the <em>Best Beauty</em> Amsterdam Has to Offer',
+    'hero.subtitle':      "Discover Amsterdam's finest salons — from luxurious spas to nail artistry, skin care and beyond. Curated for the discerning traveller.",
+    'hero.search':        'Search salons, treatments, neighbourhoods…',
+    'stats.salons':       'Top Salons',
+    'stats.reviews':      'Verified Reviews',
+    'stats.categories':   'Categories',
+    'cat.all':            'All Salons',
+    'cat.full':           'Full Service',
+    'cat.spa':            'Spa & Wellness',
+    'cat.skin':           'Skin & Facials',
+    'cat.nails':          'Nails',
+    'cat.hair':           'Hair',
+    'cat.brows':          'Brows & Lashes',
+    'salons.title':       "Amsterdam's Finest",
+    'salons.found':       'salons found',
+    'card.book':          'Book Now',
+    'card.map':           'View on Map',
+    'card.reviews':       'reviews',
+    'lead.eyebrow':       'Exclusive Offers',
+    'lead.title':         'Get <em>Personalised</em> Salon Recommendations',
+    'lead.subtitle':      "Join our community of beauty lovers and receive curated picks, special offers, and insider tips for Amsterdam.",
+    'lead.placeholder':   'Your email address…',
+    'lead.btn':           'Get Recommendations',
+    'lead.privacy':       'No spam, ever. Unsubscribe in one click.',
+    'lead.success.title': "You're in!",
+    'lead.success.sub':   "We'll send you the best of Amsterdam's beauty scene.",
+    'footer.text':        '© 2025 Bloom Amsterdam · Curating beauty experiences for the modern traveller',
+    'footer.sources':     'Salon data sourced from',
+  },
+  nl: {
+    'hero.eyebrow':       'Amsterdam's #1 Schoonheidsgids',
+    'hero.title':         'Verwenn jezelf met de <em>Mooiste Salons</em> van Amsterdam',
+    'hero.subtitle':      'Ontdek de beste schoonheidssalons van Amsterdam — van luxe spa's tot nagelkunst, huidverzorging en meer. Samengesteld voor de veeleisende reiziger.',
+    'hero.search':        'Zoek salons, behandelingen, buurten…',
+    'stats.salons':       'Top Salons',
+    'stats.reviews':      'Beoordelingen',
+    'stats.categories':   'Categorieën',
+    'cat.all':            'Alle Salons',
+    'cat.full':           'Volledig Service',
+    'cat.spa':            'Spa & Wellness',
+    'cat.skin':           'Huid & Facials',
+    'cat.nails':          'Nagels',
+    'cat.hair':           'Haar',
+    'cat.brows':          'Wenkbrauwen & Wimpers',
+    'salons.title':       'Amsterdam's Mooiste',
+    'salons.found':       'salons gevonden',
+    'card.book':          'Boek Nu',
+    'card.map':           'Bekijk op Kaart',
+    'card.reviews':       'beoordelingen',
+    'lead.eyebrow':       'Exclusieve Aanbiedingen',
+    'lead.title':         'Ontvang <em>Persoonlijke</em> Salonaanbevelingen',
+    'lead.subtitle':      'Word lid van onze community en ontvang de beste picks, speciale aanbiedingen en insidertips voor Amsterdam.',
+    'lead.placeholder':   'Jouw e-mailadres…',
+    'lead.btn':           'Ontvang Aanbevelingen',
+    'lead.privacy':       'Geen spam, nooit. Uitschrijven met één klik.',
+    'lead.success.title': 'Je bent erbij!',
+    'lead.success.sub':   'We sturen je de beste beauty tips van Amsterdam.',
+    'footer.text':        '© 2025 Bloom Amsterdam · Schoonheidservaringen voor de moderne reiziger',
+    'footer.sources':     'Salongegevens van',
+  },
+  de: {
+    'hero.eyebrow':       'Amsterdams #1 Beauty-Verzeichnis',
+    'hero.title':         'Gönnen Sie sich die <em>Schönsten Salons</em> Amsterdams',
+    'hero.subtitle':      'Entdecken Sie Amsterdams beste Schönheitssalons — von luxuriösen Spas bis zu Nageldesign, Hautpflege und mehr. Kuratiert für die anspruchsvolle Reisende.',
+    'hero.search':        'Salons, Behandlungen, Viertel suchen…',
+    'stats.salons':       'Top-Salons',
+    'stats.reviews':      'Bewertungen',
+    'stats.categories':   'Kategorien',
+    'cat.all':            'Alle Salons',
+    'cat.full':           'Vollservice',
+    'cat.spa':            'Spa & Wellness',
+    'cat.skin':           'Haut & Facials',
+    'cat.nails':          'Nägel',
+    'cat.hair':           'Haar',
+    'cat.brows':          'Augenbrauen & Wimpern',
+    'salons.title':       'Amsterdams Schönste',
+    'salons.found':       'Salons gefunden',
+    'card.book':          'Jetzt Buchen',
+    'card.map':           'Auf Karte Ansehen',
+    'card.reviews':       'Bewertungen',
+    'lead.eyebrow':       'Exklusive Angebote',
+    'lead.title':         '<em>Persönliche</em> Salon-Empfehlungen Erhalten',
+    'lead.subtitle':      'Treten Sie unserer Community bei und erhalten Sie kuratierte Empfehlungen, Sonderangebote und Insider-Tipps für Amsterdam.',
+    'lead.placeholder':   'Ihre E-Mail-Adresse…',
+    'lead.btn':           'Empfehlungen Erhalten',
+    'lead.privacy':       'Kein Spam, niemals. Abmeldung mit einem Klick.',
+    'lead.success.title': 'Sie sind dabei!',
+    'lead.success.sub':   'Wir senden Ihnen das Beste der Amsterdamer Beauty-Szene.',
+    'footer.text':        '© 2025 Bloom Amsterdam · Schönheitserlebnisse für die moderne Reisende',
+    'footer.sources':     'Salondaten von',
+  }
+};
+
+let currentLang = 'en';
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[lang][key] !== undefined) el.innerHTML = T[lang][key];
+  });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    const key = el.dataset.i18nPlaceholder;
+    if (T[lang][key]) el.placeholder = T[lang][key];
+  });
+  // Re-render cards to update button labels
+  renderCards();
+}
+
+// ─── SALON DATA ────────────────────────────────────────────
+const salons = [
+  {
+    id: 1,
+    name: "It's a Beauty Affair",
+    cat: 'hair',
+    catLabel: { en: 'Hair', nl: 'Haar', de: 'Haar' },
+    badgeClass: 'badge-hair',
+    cardCat: 'cat-hair',
+    neighborhood: 'De Pijp',
+    rating: 4.8,
+    reviews: 312,
+    desc: "Amsterdam's chicest full-service beauty destination. Hair, nails, brows, lashes — all under one glamorous roof.",
+    img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.itsabeautyaffair.nl/en/',
+    mapQ: "It's a Beauty Affair Amsterdam"
+  },
+  {
+    id: 2,
+    name: 'PHENOMENA Luxury Maison',
+    cat: 'full',
+    catLabel: { en: 'Full Service', nl: 'Volledig Service', de: 'Vollservice' },
+    badgeClass: 'badge-full',
+    cardCat: 'cat-full',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.9,
+    reviews: 287,
+    desc: 'A luxury beauty maison offering advanced aesthetics, spa rituals and hair artistry in an opulent setting.',
+    img: 'https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&h=400&fit=crop&auto=format',
+    link: 'https://phenomenamaison.com/',
+    mapQ: 'PHENOMENA Luxury Maison Amsterdam'
+  },
+  {
+    id: 3,
+    name: 'Glow Longevity Spa',
+    cat: 'spa',
+    catLabel: { en: 'Spa & Wellness', nl: 'Spa & Wellness', de: 'Spa & Wellness' },
+    badgeClass: 'badge-spa',
+    cardCat: 'cat-spa',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.9,
+    reviews: 198,
+    desc: 'Biohacking meets beauty. Oxygen facials, cryo, microneedling — Amsterdam\'s most cutting-edge wellness spa.',
+    img: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Glow+Longevity+Spa+Amsterdam',
+    mapQ: 'Glow Longevity Spa Amsterdam'
+  },
+  {
+    id: 4,
+    name: 'Renessence',
+    cat: 'spa',
+    catLabel: { en: 'Spa & Wellness', nl: 'Spa & Wellness', de: 'Spa & Wellness' },
+    badgeClass: 'badge-spa',
+    cardCat: 'cat-spa',
+    neighborhood: 'Amsterdam Noord',
+    rating: 4.7,
+    reviews: 154,
+    desc: 'Ice baths, cryotherapy, and oxygen hydroxy-therapy for the woman who wants to truly reset and recharge.',
+    img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Renessence+Amsterdam',
+    mapQ: 'Renessence Amsterdam'
+  },
+  {
+    id: 5,
+    name: 'The Beauty House — Pulitzer',
+    cat: 'spa',
+    catLabel: { en: 'Spa & Wellness', nl: 'Spa & Wellness', de: 'Spa & Wellness' },
+    badgeClass: 'badge-spa',
+    cardCat: 'cat-spa',
+    neighborhood: 'Herengracht',
+    rating: 4.9,
+    reviews: 231,
+    desc: 'Five-star beauty rituals in a historic canal house. Massages, facials, and bespoke organic treatments.',
+    img: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.pulitzeramsterdam.com/en/the-beauty-house/',
+    mapQ: 'Pulitzer Amsterdam Beauty House'
+  },
+  {
+    id: 6,
+    name: 'Conservatorium Spa',
+    cat: 'spa',
+    catLabel: { en: 'Spa & Wellness', nl: 'Spa & Wellness', de: 'Spa & Wellness' },
+    badgeClass: 'badge-spa',
+    cardCat: 'cat-spa',
+    neighborhood: 'Amsterdam Zuid',
+    rating: 4.8,
+    reviews: 209,
+    desc: 'Hammam, watsu, facials and full body massages in a breathtaking converted 19th-century conservatory.',
+    img: 'https://images.unsplash.com/photo-1552693673-1bf958298935?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Conservatorium+Spa+Amsterdam',
+    mapQ: 'Conservatorium Spa Amsterdam'
+  },
+  {
+    id: 7,
+    name: 'Skinwise',
+    cat: 'skin',
+    catLabel: { en: 'Skin & Facials', nl: 'Huid & Facials', de: 'Haut & Facials' },
+    badgeClass: 'badge-skin',
+    cardCat: 'cat-skin',
+    neighborhood: 'Amsterdam Zuid',
+    rating: 4.8,
+    reviews: 176,
+    desc: 'Personalised skin journeys using Nannic products. Radio-frequency rejuvenation and bespoke facials.',
+    img: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Skinwise+Amsterdam',
+    mapQ: 'Skinwise Amsterdam'
+  },
+  {
+    id: 8,
+    name: 'Dermathority',
+    cat: 'skin',
+    catLabel: { en: 'Skin & Facials', nl: 'Huid & Facials', de: 'Haut & Facials' },
+    badgeClass: 'badge-skin',
+    cardCat: 'cat-skin',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.9,
+    reviews: 105,
+    desc: 'Rated 4.9 by over 100 clients. Precision skin treatments tailored to your unique skin needs.',
+    img: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Dermathority+Amsterdam',
+    mapQ: 'Dermathority Amsterdam'
+  },
+  {
+    id: 9,
+    name: 'Skin Therapy Jordaan',
+    cat: 'skin',
+    catLabel: { en: 'Skin & Facials', nl: 'Huid & Facials', de: 'Haut & Facials' },
+    badgeClass: 'badge-skin',
+    cardCat: 'cat-skin',
+    neighborhood: 'Jordaan',
+    rating: 4.8,
+    reviews: 143,
+    desc: 'Holistic skincare by specialist Jolien Schepers. Science-led treatments in Amsterdam\'s most charming neighbourhood.',
+    img: 'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Skin+Therapy+Jordaan+Amsterdam',
+    mapQ: 'Skin Therapy Jordaan Amsterdam'
+  },
+  {
+    id: 10,
+    name: "L'Oriental Nails · Lashes · Brows",
+    cat: 'brows',
+    catLabel: { en: 'Brows & Lashes', nl: 'Wenkbrauwen & Wimpers', de: 'Augenbrauen & Wimpern' },
+    badgeClass: 'badge-brows',
+    cardCat: 'cat-brows',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.7,
+    reviews: 389,
+    desc: '16 years of nail mastery. Top-rated on Treatwell two years running — a true Amsterdam institution.',
+    img: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/L\'Oriental+Nails+Amsterdam',
+    mapQ: "L'Oriental Nails Amsterdam"
+  },
+  {
+    id: 11,
+    name: 'Lakwerk',
+    cat: 'nails',
+    catLabel: { en: 'Nails', nl: 'Nagels', de: 'Nägel' },
+    badgeClass: 'badge-nails',
+    cardCat: 'cat-nails',
+    neighborhood: 'Amsterdam Zuid',
+    rating: 4.8,
+    reviews: 267,
+    desc: "The go-to nail salon for Amsterdam's fashion crowd. Two locations, zero compromises on quality.",
+    img: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Lakwerk+Amsterdam',
+    mapQ: 'Lakwerk Amsterdam'
+  },
+  {
+    id: 12,
+    name: 'The Nail Artistry',
+    cat: 'nails',
+    catLabel: { en: 'Nails', nl: 'Nagels', de: 'Nägel' },
+    badgeClass: 'badge-nails',
+    cardCat: 'cat-nails',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.7,
+    reviews: 203,
+    desc: 'BIAB, nail art, gel nails and everything in between. Creative nail design at its finest.',
+    img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/The+Nail+Artistry+Amsterdam',
+    mapQ: 'The Nail Artistry Amsterdam'
+  },
+  {
+    id: 13,
+    name: 'Amsterdam Nail Art Studio',
+    cat: 'nails',
+    catLabel: { en: 'Nails', nl: 'Nagels', de: 'Nägel' },
+    badgeClass: 'badge-nails',
+    cardCat: 'cat-nails',
+    neighborhood: 'Multiple Locations',
+    rating: 4.6,
+    reviews: 334,
+    desc: 'Three studios across the city — Singel, Spuistraat and Elandsgracht. Walk-ins welcome.',
+    img: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&h=400&fit=crop&auto=format&sat=-20',
+    link: 'https://www.google.com/maps/search/Amsterdam+Nail+Art+Studio',
+    mapQ: 'Amsterdam Nail Art Studio'
+  },
+  {
+    id: 14,
+    name: 'Beauty Unlimited Amsterdam',
+    cat: 'full',
+    catLabel: { en: 'Full Service', nl: 'Volledig Service', de: 'Vollservice' },
+    badgeClass: 'badge-full',
+    cardCat: 'cat-full',
+    neighborhood: 'Amsterdam West',
+    rating: 4.7,
+    reviews: 188,
+    desc: 'Facials, massages, manicures and pedicures — everything for a full day of indulgence.',
+    img: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Beauty+Unlimited+Amsterdam',
+    mapQ: 'Beauty Unlimited Amsterdam'
+  },
+  {
+    id: 15,
+    name: "Spa at Hotel de l'Europe",
+    cat: 'spa',
+    catLabel: { en: 'Spa & Wellness', nl: 'Spa & Wellness', de: 'Spa & Wellness' },
+    badgeClass: 'badge-spa',
+    cardCat: 'cat-spa',
+    neighborhood: 'Amsterdam Centrum',
+    rating: 4.9,
+    reviews: 167,
+    desc: "Tailor-made organic facials and massages in one of Amsterdam's most iconic 5-star hotels.",
+    img: 'https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&h=400&fit=crop&auto=format',
+    link: 'https://www.google.com/maps/search/Hotel+de+l+Europe+Spa+Amsterdam',
+    mapQ: "Hotel de l'Europe Spa Amsterdam"
+  }
+];
+
+// ─── STATE ─────────────────────────────────────────────────
+let currentCat = 'all';
+let searchQ    = '';
+
+// ─── RENDER ────────────────────────────────────────────────
+function renderCards() {
+  const lang = currentLang;
+  const grid = document.getElementById('salonGrid');
+  const q    = searchQ.toLowerCase();
+
+  const visible = salons.filter(s => {
+    const catMatch  = currentCat === 'all' || s.cat === currentCat;
+    const termMatch = !q || s.name.toLowerCase().includes(q) ||
+                      s.neighborhood.toLowerCase().includes(q) ||
+                      s.desc.toLowerCase().includes(q) ||
+                      s.catLabel[lang].toLowerCase().includes(q);
+    return catMatch && termMatch;
+  });
+
+  document.getElementById('resultsCount').innerHTML =
+    `${visible.length} <span data-i18n="salons.found">${T[lang]['salons.found']}</span>`;
+
+  grid.innerHTML = '';
+
+  if (visible.length === 0) {
+    grid.innerHTML = `<div class="no-results">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <p>No salons found</p>
+      <span>Try a different search or category</span>
+    </div>`;
+    return;
+  }
+
+  visible.forEach((s, idx) => {
+    const stars = renderStars(s.rating);
+    const mapUrl = `https://www.google.com/maps/search/${encodeURIComponent(s.mapQ)}`;
+    const card = document.createElement('div');
+    card.className = 'salon-card';
+    card.dataset.cat = s.cat;
+    card.dataset.name = s.name.toLowerCase();
+    card.style.animationDelay = `${idx * 0.06}s`;
+    card.innerHTML = `
+      <div class="card-img-wrap ${s.cardCat}">
+        <img src="${s.img}" alt="${s.name}" loading="lazy" onerror="this.setAttribute('data-error','1')">
+        <div class="img-fallback"><span>✦</span></div>
+        <div class="card-img-overlay"></div>
+        <span class="cat-badge ${s.badgeClass}">${s.catLabel[lang]}</span>
+        <div class="card-rating-badge"><i class="fa-solid fa-star"></i>${s.rating}</div>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">${s.name}</h3>
+        <div class="card-location"><i class="fa-solid fa-location-dot"></i>${s.neighborhood}</div>
+        <div class="card-reviews">
+          <span class="stars">${stars}</span>
+          <strong>${s.rating}</strong> · ${s.reviews} ${T[lang]['card.reviews']}
+        </div>
+        <p class="card-desc">${s.desc}</p>
+        <div class="card-actions">
+          <a href="${s.link}" target="_blank" class="btn-book"><i class="fa-solid fa-calendar-check"></i>${T[lang]['card.book']}</a>
+          <a href="${mapUrl}" target="_blank" class="btn-map"><i class="fa-solid fa-map-location-dot"></i>${T[lang]['card.map']}</a>
+        </div>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+function renderStars(r) {
+  const full  = Math.floor(r);
+  const half  = r % 1 >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  return '<i class="fa-solid fa-star" style="color:#FFB800"></i>'.repeat(full) +
+         (half ? '<i class="fa-solid fa-star-half-stroke" style="color:#FFB800"></i>' : '') +
+         '<i class="fa-regular fa-star" style="color:#FFB800"></i>'.repeat(empty);
+}
+
+// ─── FILTER ────────────────────────────────────────────────
+function filterByCategory(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function filterSalons() {
+  searchQ = document.getElementById('searchInput').value;
+  renderCards();
+}
+
+// ─── LEAD FORM ─────────────────────────────────────────────
+function submitLead() {
+  const email = document.getElementById('leadEmail').value.trim();
+  if (!email || !email.includes('@')) {
+    document.getElementById('leadEmail').style.borderColor = 'var(--pink)';
+    document.getElementById('leadEmail').focus();
+    return;
+  }
+  document.getElementById('leadForm').style.display = 'none';
+  document.querySelector('.lead-privacy').style.display = 'none';
+  document.getElementById('leadSuccess').style.display = 'block';
+}
+
+// ─── BUBBLES ───────────────────────────────────────────────
+function createBubbles() {
+  const hero = document.getElementById('hero');
+  const count = 18;
+  for (let i = 0; i < count; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 14 + Math.random() * 50;
+    b.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      bottom:-${size}px;
+      animation-duration:${8 + Math.random() * 12}s;
+      animation-delay:${Math.random() * 10}s;
+      opacity:0;
+    `;
+    hero.appendChild(b);
+  }
+}
+
+function createSparkles() {
+  const hero = document.getElementById('hero');
+  const positions = [
+    [8,15],[15,70],[82,20],[90,65],[50,8],[35,82],[65,55],[20,40],[78,85]
+  ];
+  positions.forEach(([left, top], i) => {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    const fs = 10 + Math.random() * 10;
+    s.style.cssText = `
+      left:${left}%; top:${top}%;
+      font-size:${fs}px;
+      animation-delay:${i * 0.35}s;
+      animation-duration:${2 + Math.random()}s;
+      z-index:1;
+    `;
+    hero.appendChild(s);
+  });
+}
+
+// ─── INIT ──────────────────────────────────────────────────
+createBubbles();
+createSparkles();
+renderCards();
+</script>
+</body>
+</html>
